@@ -1,14 +1,14 @@
+import { Options } from '@mikro-orm/core';
 import { MySqlDriver } from '@mikro-orm/mysql';
 
-/** @type {import('@mikro-orm/core').Options} */
-export default {
+const config: Options<MySqlDriver> = {
   driver: MySqlDriver,
   host: 'localhost',
   port: 3306,
   dbName: 'noman',
   user: 'admin',
   password: 'admin',
-  entities: ['./src/**/*.entity.js'],
+  entities: ['./src/**/*.entity.ts'],
   migrations: {
     path: './src/migrations',
   },
@@ -17,3 +17,5 @@ export default {
   },
   debug: true,
 };
+
+export default config;
